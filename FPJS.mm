@@ -39,25 +39,6 @@ static NSDictionary *FPResolvedProfile(void) {
     NSDictionary *c = FPConfigDict();
     if (!c) return nil;
     NSDictionary *profiles = c[@"profiles"];
-    if (![profiles isKindOfClass:[NSDictionary class]] || profiles.count == 0) {
-        static NSArray *geo = nil;
-        static dispatch_once_t once;
-        dispatch_once(&once, ^{
-            geo = @[
-                @{@"tz": @"Europe/Berlin",       @"off": @(-60),  @"lang": @"de-DE"},
-                @{@"tz": @"Europe/London",       @"off": @(0),    @"lang": @"en-GB"},
-                @{@"tz": @"America/New_York",    @"off": @(300),  @"lang": @"en-US"},
-                @{@"tz": @"America/Los_Angeles", @"off": @(480),  @"lang": @"en-US"},
-                @{@"tz": @"Europe/Warsaw",       @"off": @(-60),  @"lang": @"pl-PL"},
-                @{@"tz": @"Europe/Paris",        @"off": @(-60),  @"lang": @"fr-FR"},
-                @{@"tz": @"Europe/Madrid",       @"off": @(-60),  @"lang": @"es-ES"},
-                @{@"tz": @"America/Chicago",     @"off": @(360),  @"lang": @"en-US"},
-                @{@"tz": @"Europe/Amsterdam",    @"off": @(-60),  @"lang": @"nl-NL"},
-                @{@"tz": @"Europe/Rome",         @"off": @(-60),  @"lang": @"it-IT"},
-            ];
-        });
-        (void)geo;
-    }
     NSString *name = c[@"activeProfile"];
     NSDictionary *p = nil;
     if (name && profiles[name]) p = profiles[name];
@@ -114,12 +95,6 @@ static NSDictionary *FPResolvedProfile(void) {
         @"glVendor":   p[@"glVendor"]   ?: @"Apple Inc.",
         @"glRenderer": p[@"glRenderer"] ?: @"Apple GPU",
     };
-}
-
-static NSString *FPCurrentUA(void) {
-    NSDictionary *p = FPResolvedProfile();
-    id ua = p[@"ua"];
-    return ([ua isKindOfClass:[NSString class]] && [ua length]) ? ua : nil;
 }
 
 NSString *FPSafariJSONConfig(void) {
