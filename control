@@ -1,0 +1,9 @@
+Package: com.wmihcl.safarifpspoof
+Name: Safari FP Spoof
+Version: 0.1.0
+Architecture: iphoneos-arm64
+Depends: firmware (>= 15.0), mobilesubstrate | ellekit
+Description: Per-profile WebKit fingerprint spoofing (canvas, WebGL, audio, navigator, timezone, UA) for MobileSafari.
+Maintainer: wmihcl
+Author: wmihcl
+Section: Tweaks
